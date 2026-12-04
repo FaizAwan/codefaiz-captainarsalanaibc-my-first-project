@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCore – School Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ============ LOGIN PAGE (first screen) ============ -->
+  <section id="login-screen" class="login-screen">
+    <canvas id="bg-canvas"></canvas>
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <h1>EduCore</h1>
+        <p>School Management System</p>
+      </div>
+      <form id="login-form" autocomplete="off" novalidate>
+        <label>Role
+          <select id="login-role">
+            <option value="admin">Admin</option>
+            <option value="teacher">Teacher</option>
+            <option value="student">Student</option>
+            <option value="parent">Parent</option>
+          </select>
+        </label>
+        <label>Username
+          <input id="login-user" type="text" placeholder="e.g. admin" autocomplete="username" />
+        </label>
+        <label>Password
+          <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign in</button>
+        <p class="error" id="login-error" role="alert"></p>
+      </form>
+      <details class="demo-box">
+        <summary>Demo accounts</summary>
+        <ul>
+          <li><b>admin</b> / admin123 (admin)</li>
+          <li><b>teacher1</b> / teacher123 (teacher)</li>
+          <li><b>stu001</b> / student123 (student)</li>
+          <li><b>par001</b> / parent123 (parent)</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ HOME / LANDING PAGE (shown right after login) ============ -->
+  <section id="home-screen" class="home-screen hidden">
+    <header class="home-top">
+      <div class="home-brand">🎓 EduCore</div>
+      <button class="btn btn-ghost btn-sm" id="home-logout">Logout</button>
+    </header>
+
+    <div class="home-hero">
+      <div class="home-avatar" id="home-avatar">A</div>
+      <div>
+        <p class="home-kicker" id="home-kicker">Welcome back</p>
+        <h1 id="home-title">Hello</h1>
+        <p class="home-sub" id="home-sub"></p>
+      </div>
+    </div>
+
+    <div class="home-info" id="home-info"></div>
+
+    <h2 class="home-section-title">Quick access</h2>
+    <div class="home-grid" id="home-grid"></div>
+
+    <div class="home-cta">
+      <button class="btn btn-primary btn-lg" id="home-open">Open Dashboard →</button>
+    </div>
+  </section>
+
+  <!-- ============ APP (shown after landing page) ============ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">🎓 EduCore</div>
+      <nav id="nav"></nav>
+      <button class="btn btn-ghost btn-block" id="logout-btn">Logout</button>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="btn btn-icon" id="menu-btn" aria-label="Menu">☰</button>
+        <div class="topbar-title" id="page-title"></div>
+        <div class="topbar-user" id="topbar-user"></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Three.js (CDN, pinned version) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/features/dashboard.js"></script>
+  <script src="js/features/students.js"></script>
+  <script src="js/features/classes.js"></script>
+  <script src="js/features/attendance.js"></script>
+  <script src="js/features/fees.js"></script>
+  <script src="js/features/exams.js"></script>
+  <script src="js/features/results.js"></script>
+  <script src="js/features/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
